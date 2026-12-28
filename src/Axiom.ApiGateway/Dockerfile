@@ -4,7 +4,7 @@ COPY . .
 RUN dotnet restore "src/Axiom.ApiGateway/Axiom.ApiGateway.csproj"
 RUN dotnet publish "src/Axiom.ApiGateway/Axiom.ApiGateway.csproj" -c Release -o /out --no-restore /p:UseAppHost=false
 
-FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS runtime
+FROM mcr.microsoft.com/dotnet/aspnet:11.0 AS runtime
 WORKDIR /app
 COPY --from=build /out .
 USER $APP_UID
