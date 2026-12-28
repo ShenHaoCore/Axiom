@@ -25,6 +25,11 @@ updates:
       yarp:
         patterns:
           - "Yarp.*"
+    # RabbitMQ.Client 7.x 移除了 IModel / EventingBasicConsumer 等同步 API，升级需要代码迁移，
+    # 不跟着 minor/patch 一起自动升；迁移完成后再删除这条 ignore。
+    ignore:
+      - dependency-name: "RabbitMQ.Client"
+        update-types: ["version-update:semver-major"]
 
   # GitHub Actions
   - package-ecosystem: "github-actions"
@@ -35,11 +40,47 @@ updates:
       time: "16:00"
     open-pull-requests-limit: 5
 
-  # Docker
+  # Docker：Dockerfile 按服务放在 src/*/Dockerfile，dependabot 的 docker 生态只认目录内文件，
+  # 根目录没有 Dockerfile，所以逐个服务目录配置（此前配 directory: "/" 每周二都报 dependency_file_not_found）。
   - package-ecosystem: "docker"
-    directory: "/"
+    directory: "/src/Axiom.ApiGateway"
     schedule:
       interval: "weekly"
       day: "tuesday"
       time: "09:00"
-    open-pull-requests-limit: 5
+    open-pull-requests-limit: 2
+  - package-ecosystem: "docker"
+    directory: "/src/Axiom.AuthHub"
+    schedule:
+      interval: "weekly"
+      day: "tuesday"
+      time: "09:00"
+    open-pull-requests-limit: 2
+  - package-ecosystem: "docker"
+    directory: "/src/Axiom.DbMigrator"
+    schedule:
+      interval: "weekly"
+      day: "tuesday"
+      time: "09:00"
+    open-pull-requests-limit: 2
+  - package-ecosystem: "docker"
+    directory: "/src/Axiom.News.Api"
+    schedule:
+      interval: "weekly"
+      day: "tuesday"
+      time: "09:00"
+    open-pull-requests-limit: 2
+  - package-ecosystem: "docker"
+    directory: "/src/Axiom.ReferenceData.Api"
+    schedule:
+      interval: "weekly"
+      day: "tuesday"
+      time: "09:00"
+    open-pull-requests-limit: 2
+  - package-ecosystem: "docker"
+    directory: "/src/Axiom.Web"
+    schedule:
+      interval: "weekly"
+      day: "tuesday"
+      time: "09:00"
+    open-pull-requests-limit: 2
