@@ -49,6 +49,10 @@ updates:
       day: "tuesday"
       time: "09:00"
     open-pull-requests-limit: 2
+    ignore:
+      # .NET 镜像主版本（10.0 -> 11.0）需要整体迁移验证，不自动开 PR
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: "docker"
     directory: "/src/Axiom.AuthHub"
     schedule:
@@ -56,6 +60,10 @@ updates:
       day: "tuesday"
       time: "09:00"
     open-pull-requests-limit: 2
+    ignore:
+      # .NET 镜像主版本（10.0 -> 11.0）需要整体迁移验证，不自动开 PR
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: "docker"
     directory: "/src/Axiom.DbMigrator"
     schedule:
@@ -63,6 +71,10 @@ updates:
       day: "tuesday"
       time: "09:00"
     open-pull-requests-limit: 2
+    ignore:
+      # .NET 镜像主版本（10.0 -> 11.0）需要整体迁移验证，不自动开 PR
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: "docker"
     directory: "/src/Axiom.News.Api"
     schedule:
@@ -70,6 +82,10 @@ updates:
       day: "tuesday"
       time: "09:00"
     open-pull-requests-limit: 2
+    ignore:
+      # .NET 镜像主版本（10.0 -> 11.0）需要整体迁移验证，不自动开 PR
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: "docker"
     directory: "/src/Axiom.ReferenceData.Api"
     schedule:
@@ -77,6 +93,10 @@ updates:
       day: "tuesday"
       time: "09:00"
     open-pull-requests-limit: 2
+    ignore:
+      # .NET 镜像主版本（10.0 -> 11.0）需要整体迁移验证，不自动开 PR
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: "docker"
     directory: "/src/Axiom.Web"
     schedule:
@@ -84,3 +104,7 @@ updates:
       day: "tuesday"
       time: "09:00"
     open-pull-requests-limit: 2
+    ignore:
+      # .NET 镜像主版本（10.0 -> 11.0）需要整体迁移验证，不自动开 PR
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
